@@ -22,7 +22,7 @@
   /* ---------- Cinco telemóveis ---------- */
   var five = [['inicio','Início','Hero, vagas, catálogo e novidades'],['beneficios','Benefícios','Cartão de membro e recompensas'],['marcacoes','Marcações','Reserva guiada em 5 passos'],['carteira','Carteira','Saldo, vouchers e pacotes'],['historico','Histórico','Visitas, recompensas e filtros']];
   $('#phones').innerHTML = five.map(function(f, i){
-    return '<div class="mini"><div class="iphone"><iframe data-src="app.html?embed=1#' + f[0] + '" title="Appsite BellaVita — ' + f[1] + '" loading="lazy"></iframe></div><span class="num">' + (i+1) + '</span><b>' + f[1] + '</b><span>' + f[2] + '</span></div>';
+    return '<div class="mini"><div class="iphone"><iframe data-src="frame.html#' + f[0] + '" title="Appsite BellaVita — ' + f[1] + '" loading="lazy"></iframe></div><span class="num">' + (i+1) + '</span><b>' + f[1] + '</b><span>' + f[2] + '</span></div>';
   }).join('');
 
   /* ---------- Lazy iframes ---------- */

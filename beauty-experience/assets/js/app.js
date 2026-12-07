@@ -5,7 +5,7 @@
   var C = BV.client;
 
   /* ---------- Modo de apresentação ---------- */
-  var embed = /[?&]embed=1/.test(location.search);
+  var embed = !!window.BV_EMBED || /[?&]embed=1/.test(location.search);
   if (embed) document.body.classList.add('embed');
   else if (window.innerWidth >= 700) document.body.classList.add('framed');
   function fit(){
@@ -343,7 +343,7 @@
     if (tab === 'marcacoes' || tab === 'carteira') renders[tab]();
     if (!keepScroll) v.scrollTop = 0;
     statusTone();
-    if (!embed) history.replaceState(null, '', '#' + tab);
+    if (!embed) try { history.replaceState(null, '', '#' + tab); } catch(e){}
   }
   function openPerfil(){ renderPerfil(); $('#v-perfil').classList.add('active'); $('#v-perfil').scrollTop = 0; app.classList.add('dark-status'); }
   function closePerfil(){ $('#v-perfil').classList.remove('active'); statusTone(); }
@@ -472,7 +472,7 @@
   statusTone();
 
   // Simulação de leitura NFC (aberto a partir da apresentação)
-  if (/[?&]nfc=1/.test(location.search)){
+  if (/[?&]nfc=1/.test(location.search) || location.hash === '#nfc'){
     var sp = $('#splash');
     sp.innerHTML = lotus({mono:true}) + logoHTML(true, 'Members Club') + '<p>Bem-vinda de volta, ' + C.first + '</p><div class="nfcline">' + icon('nfc','sm') + 'Pulseira reconhecida</div>';
     sp.style.color = '#F6CDBE'; sp.classList.remove('hide');

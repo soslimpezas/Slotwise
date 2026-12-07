@@ -37,7 +37,7 @@
     hydratePhotos(pg);
     if (after[sec]) after[sec]();
     window.scrollTo({top:0});
-    history.replaceState(null, '', '#' + sec);
+    try { history.replaceState(null, '', '#' + sec); } catch(e){}
   }
   function card(title, sub, body, extra, cls){
     return '<div class="panel-card ' + (cls||'') + '"><div class="pc-h"><div><h3>' + title + '</h3>' + (sub?'<p>' + sub + '</p>':'') + '</div>' + (extra||'') + '</div>' + body + '</div>';

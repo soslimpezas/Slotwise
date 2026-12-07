@@ -1,0 +1,142 @@
+/* ==========================================================
+   BellaVita · Beauty Experience — Design system (demo)
+   Evoluindo Empresas — Soluções Digitais
+   ========================================================== */
+
+@font-face{font-family:"Cormorant";src:url(../fonts/cormorant-garamond-latin-400-normal.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Cormorant";src:url(../fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Cormorant";src:url(../fonts/cormorant-garamond-latin-600-normal.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"Cormorant";src:url(../fonts/cormorant-garamond-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Cormorant";src:url(../fonts/cormorant-garamond-latin-500-italic.woff2) format("woff2");font-weight:500;font-style:italic;font-display:swap}
+@font-face{font-family:"Cormorant";src:url(../fonts/cormorant-garamond-latin-600-italic.woff2) format("woff2");font-weight:600;font-style:italic;font-display:swap}
+@font-face{font-family:"Jost";src:url(../fonts/jost-latin-300-normal.woff2) format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:"Jost";src:url(../fonts/jost-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Jost";src:url(../fonts/jost-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Jost";src:url(../fonts/jost-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+
+:root{
+  /* Brand palette */
+  --cream:#FBF6F1;
+  --cream-2:#F6EEE7;
+  --nude:#F2E1D9;
+  --nude-2:#EBD2C7;
+  --blush:#E7B9AF;
+  --rose:#D49A8E;
+  --rosegold:#B9776C;
+  --rosegold-d:#9C5E55;
+  --bordo:#6B1C33;
+  --bordo-d:#4A1123;
+  --bordo-l:#8A3149;
+  --ink:#2C1B20;
+  --ink-2:#5B464B;
+  --muted:#8E777A;
+  --line:#EADBD3;
+  --line-2:#F1E6E0;
+  --white:#FFFFFF;
+  --ok:#3F7D5C;
+
+  --rg-grad:linear-gradient(135deg,#F3CDBE 0%,#D99C8C 32%,#B9776C 58%,#E8B9A8 82%,#C98878 100%);
+  --rg-text:linear-gradient(100deg,#C3857A 0%,#E7B3A2 35%,#A9665C 65%,#D79B8B 100%);
+  --bordo-grad:linear-gradient(150deg,#7C2440 0%,#5A1529 55%,#3E0D1D 100%);
+  --nude-grad:linear-gradient(160deg,#FBF4EF 0%,#F3E2DA 100%);
+
+  --serif:"Cormorant","Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --sans:"Jost","Helvetica Neue",Helvetica,Arial,sans-serif;
+
+  --r-sm:10px;--r-md:16px;--r-lg:22px;--r-xl:30px;
+  --sh-1:0 1px 2px rgba(74,17,35,.05),0 4px 14px rgba(74,17,35,.06);
+  --sh-2:0 2px 6px rgba(74,17,35,.06),0 16px 40px rgba(74,17,35,.10);
+  --sh-3:0 30px 80px rgba(74,17,35,.22);
+  --ease:cubic-bezier(.22,.8,.24,1);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);font-weight:400;color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;line-height:1.5}
+img{max-width:100%;display:block}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--rosegold);outline-offset:2px;border-radius:6px}
+
+.ic{width:20px;height:20px;flex:none;display:inline-block;vertical-align:middle}
+.ic.sm{width:16px;height:16px}.ic.xs{width:13px;height:13px}.ic.lg{width:24px;height:24px}.ic.xl{width:30px;height:30px}
+
+/* ---------- Typography ---------- */
+.serif{font-family:var(--serif)}
+.eyebrow{font-family:var(--sans);font-size:11px;letter-spacing:.24em;text-transform:uppercase;font-weight:500;color:var(--rosegold)}
+.display{font-family:var(--serif);font-weight:500;line-height:1.02;letter-spacing:-.01em}
+.display em,.h em{font-style:italic;font-weight:500}
+.rg-text{background:var(--rg-text);-webkit-background-clip:text;background-clip:text;color:transparent}
+.muted{color:var(--muted)}
+.tnum{font-variant-numeric:tabular-nums}
+
+/* ---------- Buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:50px;padding:0 26px;border-radius:999px;font-size:14px;font-weight:500;letter-spacing:.04em;transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .25s,color .25s;white-space:nowrap;user-select:none}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--bordo);color:#fff;box-shadow:0 10px 24px rgba(107,28,51,.25)}
+.btn-primary:hover{background:var(--bordo-l);box-shadow:0 14px 30px rgba(107,28,51,.32)}
+.btn-rg{background:var(--rg-grad);color:#fff;box-shadow:0 10px 26px rgba(185,119,108,.35);text-shadow:0 1px 1px rgba(90,30,30,.2)}
+.btn-rg:hover{filter:brightness(1.04)}
+.btn-ghost{border:1px solid rgba(107,28,51,.25);color:var(--bordo);background:rgba(255,255,255,.4)}
+.btn-ghost:hover{background:#fff;border-color:var(--bordo)}
+.btn-glass{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);color:#fff;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.btn-glass:hover{background:rgba(255,255,255,.26)}
+.btn-light{background:#fff;color:var(--bordo)}
+.btn-sm{height:38px;padding:0 16px;font-size:13px}
+.btn-xs{height:30px;padding:0 12px;font-size:12px;gap:6px}
+.btn-block{width:100%}
+
+.chip{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:13px;color:var(--ink-2);white-space:nowrap;transition:all .2s var(--ease)}
+.chip.on{background:var(--bordo);border-color:var(--bordo);color:#fff}
+.badge{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 9px;border-radius:999px;font-size:11px;font-weight:500;letter-spacing:.03em;background:var(--nude);color:var(--rosegold-d)}
+.badge.bordo{background:rgba(107,28,51,.09);color:var(--bordo)}
+.badge.ok{background:rgba(63,125,92,.1);color:var(--ok)}
+.badge.gold{background:linear-gradient(135deg,#F7DCCB,#E9B9A5);color:#7A3E33}
+.badge.dark{background:rgba(255,255,255,.16);color:#fff}
+
+/* ---------- Photos (photo + designed fallback art) ---------- */
+.ph{position:relative;background-color:var(--nude-2);background-image:var(--ph,none),var(--art,none);background-size:cover;background-position:center;overflow:hidden}
+.ph.scrim::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,10,20,0) 30%,rgba(40,10,20,.62) 100%);pointer-events:none}
+.ph.scrim-top::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,10,20,.35) 0%,rgba(40,10,20,0) 35%);pointer-events:none;z-index:1}
+.ph > *{position:relative;z-index:2}
+
+/* ---------- Brand ---------- */
+.logo{display:inline-flex;align-items:center;gap:10px;color:var(--bordo)}
+.logo svg.lotus{width:34px;height:auto}
+.logo .wm{display:flex;flex-direction:column;line-height:1}
+.logo .wm b{font-family:var(--serif);font-weight:500;font-size:24px;letter-spacing:.01em}
+.logo .wm b i{font-style:italic}
+.logo .wm small{font-size:8.5px;letter-spacing:.42em;text-transform:uppercase;color:var(--rosegold);margin-top:4px;font-weight:500}
+.logo.light{color:#fff}.logo.light .wm small{color:#F3D3C6}
+
+.divider-lotus{display:flex;align-items:center;gap:14px;color:var(--rosegold)}
+.divider-lotus::before,.divider-lotus::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--blush),transparent)}
+
+/* ---------- Toast ---------- */
+.toast-wrap{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:9999;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
+.toast{display:flex;align-items:center;gap:10px;background:rgba(44,27,32,.94);color:#fff;padding:12px 18px;border-radius:14px;font-size:13.5px;box-shadow:var(--sh-3);animation:toastIn .45s var(--ease) both;max-width:92vw}
+.toast .ic{color:#F3C6B6}
+.toast.out{animation:toastOut .35s ease both}
+@keyframes toastIn{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes toastOut{to{opacity:0;transform:translateY(8px)}}
+
+/* ---------- Demo ribbon ---------- */
+.demo-pill{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;padding:5px 10px;border-radius:999px;background:rgba(107,28,51,.08);color:var(--bordo)}
+.demo-pill::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--rosegold);box-shadow:0 0 0 3px rgba(185,119,108,.2)}
+
+/* ---------- Toggle switch ---------- */
+.switch{position:relative;width:44px;height:26px;border-radius:999px;background:#E3D3CC;transition:background .25s;flex:none}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.18);transition:transform .3s var(--ease)}
+.switch.on{background:var(--bordo)}
+.switch.on::after{transform:translateX(18px)}
+
+/* ---------- Reveal ---------- */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+
+/* ---------- Monogram avatar ---------- */
+.mono{text-shadow:0 1px 2px rgba(90,30,40,.35);display:inline-grid;place-items:center;border-radius:50%;font-family:var(--serif);font-weight:500;color:#fff;background:var(--rg-grad);flex:none}
+.mono.b{background:var(--bordo-grad)}
+.mono.n{background:linear-gradient(135deg,#EBD2C7,#D7AFA2);color:var(--bordo);text-shadow:none}

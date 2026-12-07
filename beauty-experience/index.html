@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FBF6F1">
+<title>Beauty Experience · BellaVita — Demonstração comercial</title>
+<meta name="description" content="Beauty Experience by Evoluindo Empresas: pulseiras NFC personalizadas, appsite da cliente, fidelização e painel empresarial. Demonstração com o salão fictício BellaVita.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/landing.css">
+</head>
+<body class="landing">
+
+<!-- NAV -->
+<header class="lnav" id="nav">
+  <div class="wrap">
+    <a href="#top" data-logo></a>
+    <span class="prodtag">Beauty Experience<br>by Evoluindo Empresas</span>
+    <nav class="links">
+      <a href="#experiencia">Experiência</a>
+      <a href="#pulseiras">Pulseiras NFC</a>
+      <a href="#beneficios">Benefícios</a>
+      <a href="#painel">Painel</a>
+      <a href="#proposta">Proposta</a>
+    </nav>
+    <a class="btn btn-primary" href="app.html">Experimentar demonstração</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero-l" id="top">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="demo-pill">Demonstração comercial · Beauty Experience</span>
+      <h1>A tua beleza.<em>O teu momento.</em></h1>
+      <p class="lead">Uma pulseira NFC personalizada que abre a área digital exclusiva de cada cliente: <b>marcações, benefícios, carteira e fidelização</b> — com a assinatura do seu salão. Aqui demonstrada com o <b>BellaVita Beauty Salon</b>.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="app.html" data-i="smartphone">Experimentar demonstração</a>
+        <a class="btn btn-ghost" href="painel.html" data-i="layout-dashboard">Ver painel empresarial</a>
+      </div>
+      <div class="switch-row">
+        <div class="vtoggle" data-toggle><span class="pill"></span><button class="on" data-v="client" data-i="heart">Experiência da cliente</button><button data-v="owner" data-i="trending-up">Visão da empresária</button></div>
+        <small>Alterne a perspetiva · dispositivos interativos</small>
+      </div>
+    </div>
+    <div class="stage-l reveal">
+      <div class="arch"></div>
+      <div class="float-b b1" data-bracelet="light"></div>
+      <div class="float-b b2" data-bracelet="dark"></div>
+      <div class="float-chip c1"><span class="ib" data-i="calendar-check"></span><div><b>Marcação confirmada</b><span>Glow Facial · Qui 15:00</span></div></div>
+      <div class="float-chip c2"><span class="ib" data-i="sparkles"></span><div><b>+150 pontos</b><span>3 de 5 visitas · Gold</span></div></div>
+      <div class="float-chip o1"><span class="ib" data-i="calendar-days"></span><div><b>30 marcações hoje</b><span>10 através do appsite</span></div></div>
+      <div class="float-chip o2"><span class="ib" data-i="nfc"></span><div><b>212 pulseiras ativas</b><span>37 leituras hoje</span></div></div>
+      <div class="dev phone" id="dev-phone"><div class="iphone"><iframe src="app.html?embed=1" title="Appsite BellaVita — experiência da cliente" loading="eager"></iframe></div></div>
+      <div class="dev lap off" id="dev-lap"><div class="laptop"><div class="lid"><div class="screen"><iframe data-src="painel.html" title="Painel da empresária BellaVita" tabindex="-1"></iframe></div></div><div class="base"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="track" id="mq"></div></div>
+
+<!-- CINCO ECRÃS -->
+<section class="sec-l five" id="experiencia">
+  <div class="wrap">
+    <div class="sh reveal"><span class="eyebrow">O appsite da cliente</span><h2>Cinco ecrãs.<br><em>Uma experiência exclusiva.</em></h2><p>Tudo o que a cliente precisa, com a imagem do salão — sem descarregar aplicações. Cada telemóvel abaixo é interativo: experimente tocar.</p></div>
+  </div>
+  <div class="phones reveal" id="phones"></div>
+</section>
+
+<!-- PULSEIRAS NFC -->
+<section class="sec-l nfc" id="pulseiras">
+  <div class="wrap">
+    <div class="sh reveal"><span class="eyebrow">Pulseiras NFC personalizadas</span><h2>Um toque.<br><em>Um mundo de benefícios.</em></h2><p>Pulseiras em tecido rosa, com etiqueta BellaVita. Basta aproximar o telemóvel para a cliente aceder à sua área exclusiva.</p></div>
+    <div class="nfc-grid">
+      <div class="glass show-b reveal">
+        <h3>Duas cores, <em>uma assinatura</em></h3>
+        <p class="d">Tecido macio, acabamento rose gold e etiqueta tecida com o logótipo do salão.</p>
+        <div class="big" id="bigband"></div>
+        <div class="colorsel"><button class="on" data-color="light"><i style="background:#F4C9CF"></i>Rosa claro</button><button data-color="dark"><i style="background:#C4587B"></i>Rosa escuro</button></div>
+        <div class="tagbox"><div id="tagd"></div><div><h4>Etiqueta personalizada</h4><ul>
+          <li><span data-i="flower-2"></span>Logótipo e nome do salão</li>
+          <li><span data-i="nfc"></span>Chip NFC integrado, sem bateria</li>
+          <li><span data-i="droplet"></span>Leve e confortável no dia a dia</li>
+          <li><span data-i="gem"></span>Detalhes rose gold</li></ul></div></div>
+      </div>
+      <div class="glass sim reveal" id="sim">
+        <h3>Aproxime e <em>descubra</em></h3>
+        <p class="d">Simulação: o telemóvel da cliente aproxima-se da pulseira no pulso e abre o appsite BellaVita.</p>
+        <div class="wrist" id="wrist">
+          <div class="waves"><i></i><i></i><i></i></div>
+          <div class="sphone"><div class="scr"><span class="island"></span>
+            <div class="lock"><b>9:41</b><span>Segunda-feira, 7 de dezembro</span></div>
+            <div class="ready" id="ready"></div>
+          </div></div>
+        </div>
+        <div class="ctas"><button class="btn btn-rg" id="simbtn" data-i="nfc">Simular aproximação</button><a class="btn btn-ghost" href="app.html?nfc=1" data-i="arrow-up-right">Abrir o appsite</a></div>
+      </div>
+    </div>
+    <div class="steps reveal" id="steps"></div>
+  </div>
+</section>
+
+<!-- BENEFÍCIOS -->
+<section class="sec-l persp" id="beneficios">
+  <div class="wrap">
+    <div class="sh reveal"><span class="eyebrow">Duas perspetivas</span><h2>Encantar a cliente.<br><em>Apoiar a empresária.</em></h2><p>A mesma solução cria uma experiência premium para quem visita o salão e dá à proprietária as ferramentas para comunicar, fidelizar e organizar.</p></div>
+    <div class="toggle-c"><div class="vtoggle" data-toggle><span class="pill"></span><button class="on" data-v="client" data-i="heart">Para a cliente</button><button data-v="owner" data-i="trending-up">Para a empresária</button></div></div>
+    <div class="pgrid">
+      <div class="visual reveal">
+        <div class="ph" data-ph="face1" id="vis-client"></div>
+        <div class="ph off" data-ph="salon" id="vis-owner"></div>
+        <div class="quote" id="quote"></div>
+      </div>
+      <div><div class="benefits" id="benefits"></div><div class="disclaimer" id="disc"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PAINEL -->
+<section class="sec-l pshow" id="painel">
+  <div class="wrap grid2">
+    <div class="reveal">
+      <div class="sh left" style="margin-bottom:30px"><span class="eyebrow">Painel da empresária</span><h2>Tudo à vista.<br><em>Num só lugar.</em></h2><p>Clientes, agenda, pulseiras, fidelização, campanhas e o ecrã publicitário do salão — num painel simples e elegante.</p></div>
+      <div class="feat-list" id="feats"></div>
+      <a class="btn btn-primary" href="painel.html" data-i="layout-dashboard">Ver painel empresarial</a>
+    </div>
+    <div class="lap-wrap reveal"><div class="dev"><div class="laptop"><div class="lid"><div class="screen"><iframe data-src="painel.html#publicidade" title="Painel — publicidade digital" tabindex="-1"></iframe></div></div><div class="base"></div></div></div></div>
+  </div>
+</section>
+
+<!-- PROPOSTA -->
+<section class="sec-l offer" id="proposta">
+  <div class="wrap">
+    <div class="sh reveal"><span class="eyebrow">Proposta piloto</span><h2>Comece com um<br><em>projeto piloto.</em></h2><p>Um pacote pensado para experimentar a Beauty Experience no seu salão, com tudo o que é necessário para arrancar.</p></div>
+    <div class="offer-card reveal">
+      <div class="l">
+        <svg class="wm" data-lotus></svg>
+        <span class="eyebrow" style="color:#E7B9AF">Pacote piloto</span>
+        <h3>Beauty Experience<br><em>Starter</em></h3>
+        <p>Tudo o que precisa para lançar a experiência digital BellaVita às suas clientes.</p>
+        <ul id="offer-list"></ul>
+      </div>
+      <div class="r">
+        <div class="price-b"><small>Investimento inicial indicativo</small><div class="v">299<span>€</span></div><p>Pulseiras personalizadas, configuração e lançamento</p></div>
+        <div class="price-b"><small>Mensalidade indicativa</small><div class="v">59<span>€ / mês</span></div><p>Área digital, fidelização e painel empresarial</p></div>
+        <div class="prelim"><span data-i="info"></span><span><b>Proposta comercial preliminar, sujeita a confirmação.</b> Os valores apresentados são indicativos e podem ser ajustados às necessidades de cada estabelecimento.</span></div>
+        <div class="btns"><button class="btn btn-primary" id="pilot" data-i="sparkles">Quero avançar com o piloto</button><a class="btn btn-ghost" href="app.html">Ver demonstração</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="lfoot">
+  <div class="wrap">
+    <div><b>Evoluindo Empresas</b>Soluções Digitais · Beauty Experience</div>
+    <div class="note">Demonstração comercial. <i>BellaVita Beauty Salon</i> é um estabelecimento fictício; todos os nomes, valores e indicadores são ilustrativos. Sem pagamentos, mensagens ou leituras NFC reais.</div>
+  </div>
+</footer>
+
+<div class="lmodal" id="lmodal"><div class="box">
+  <span class="eyebrow">Próximos passos</span>
+  <h3>Vamos criar a <em>sua</em> experiência</h3>
+  <p>Como decorre um projeto piloto Beauty Experience:</p>
+  <ol>
+    <li><div><b>Reunião de alinhamento</b><span>Objetivos, serviços e identidade do salão.</span></div></li>
+    <li><div><b>Personalização</b><span>Área digital com a sua marca e 30 pulseiras com etiqueta própria.</span></div></li>
+    <li><div><b>Configuração e formação</b><span>Programa de fidelização, painel e equipa preparada.</span></div></li>
+    <li><div><b>Lançamento às clientes</b><span>Entrega das pulseiras e acompanhamento inicial.</span></div></li>
+  </ol>
+  <button class="btn btn-primary btn-block" data-close>Fechar</button>
+</div></div>
+
+<script src="assets/js/icons.js"></script>
+<script src="assets/js/brand.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/landing.js"></script>
+</body>
+</html>

@@ -188,10 +188,10 @@ body.panel{background:#F8F2EE;min-height:100vh}
 
 /* bracelets */
 .band-hero{display:grid;grid-template-columns:1.2fr 1fr;gap:10px;align-items:center;background:linear-gradient(150deg,#FCEFEA,#F1D5CB);border:0;overflow:hidden;position:relative}
-.band-hero .bands{position:relative;height:220px}
-.band-hero .bands svg{position:absolute;width:66%}
-.band-hero .bands svg:first-child{left:-4%;top:0;transform:rotate(-6deg)}
-.band-hero .bands svg:last-child{left:34%;top:70px;transform:rotate(8deg)}
+.band-hero{padding:0!important;gap:22px!important}
+.band-hero .bands{position:relative;height:100%;min-height:240px}
+.band-hero .bands .band-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 60%}
+.band-hero>div:last-child{padding:22px 24px 22px 0}
 .band-hero h3{font-family:var(--serif);font-weight:500;font-size:32px;line-height:1.05;margin:6px 0 8px;color:var(--bordo)}
 .band-hero h3 em{font-style:italic}
 .band-hero p{font-size:13.5px;color:var(--ink-2);margin:0 0 16px}
@@ -285,9 +285,8 @@ tr.fresh{animation:fresh 2.4s var(--ease)}
 .slide.s-nude .copy h2 em{color:var(--rosegold)}
 .slide.s-nude .copy .eyebrow{color:var(--rosegold)}
 .slide .fade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(58,14,30,.92) 0%,rgba(58,14,30,.7) 42%,rgba(58,14,30,0) 75%);z-index:1}
-.slide .big-bands{position:absolute;right:4%;top:12%;width:46%;z-index:2}
-.slide .big-bands svg{width:72%}
-.slide .big-bands svg+svg{margin:-22% 0 0 26%}
+.slide .big-bands{position:absolute;right:4%;top:50%;transform:translateY(-50%);width:44%;z-index:2}
+.slide .big-bands .band-img{width:100%;border-radius:18px;box-shadow:0 20px 40px rgba(74,17,35,.25)}
 .slide .qr{position:absolute;right:4%;bottom:7%;z-index:3;display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.9);color:var(--bordo);padding:8px 12px 8px 8px;border-radius:12px;font-size:clamp(8px,.9vw,11px);font-weight:500}
 .slide .qr .ic{width:clamp(20px,2.4vw,34px);height:clamp(20px,2.4vw,34px)}
 .tv-prog{position:absolute;left:0;bottom:0;height:3px;background:var(--rg-grad);z-index:5}
@@ -330,6 +329,7 @@ tr.fresh{animation:fresh 2.4s var(--ease)}
   .owner div{display:none}.owner{padding:4px}
   .g5,.g4,.g2,.camps,.rules,.levels{grid-template-columns:1fr 1fr}
   .band-hero{grid-template-columns:1fr}
+  .band-hero>div:last-child{padding:0 20px 20px}
   .ficha{position:static}
   .panel-card{padding:18px}
   .kpi .val{font-size:32px}

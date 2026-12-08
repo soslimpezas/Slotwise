@@ -8,22 +8,22 @@ window.BV = {
     braceletId: 'NFC-BV-0427', braceletColor: 'Rosa claro'
   },
   categories: [
-    {id:'cabelo',  name:'Cabelo',  ic:'scissors',  ph:'hair1',  desc:'Cortes, cor e rituais'},
+    {id:'cabelo',  name:'Cabelo',  ic:'scissors',  ph:'hair1',  desc:'Cortes, cor e tratamentos'},
     {id:'unhas',   name:'Unhas',   ic:'brush',     ph:'nails1', desc:'Manicure e pedicure'},
-    {id:'estetica',name:'Estética',ic:'sparkles',  ph:'face1',  desc:'Rosto, olhar e pele'},
-    {id:'spa',     name:'Spa',     ic:'flower-2',  ph:'spa1',   desc:'Massagens e rituais'}
+    {id:'estetica',name:'Estética',ic:'sparkles',  ph:'face1',  desc:'Rosto e corpo'},
+    {id:'spa',     name:'Spa',     ic:'flower-2',  ph:'spa1',   desc:'Relaxamento e bem-estar'}
   ],
   services: [
-    {id:'s1', cat:'cabelo',  name:'Corte & Brushing',            min:60,  price:35, ph:'hair1'},
+    {id:'s1', cat:'cabelo',  name:'Corte & Brushing',            min:60,  price:35, ph:'svc2'},
     {id:'s2', cat:'cabelo',  name:'Brushing de assinatura',      min:40,  price:18, ph:'salon'},
     {id:'s3', cat:'cabelo',  name:'Coloração de raiz',           min:90,  price:45, ph:'hair2'},
     {id:'s4', cat:'cabelo',  name:'Balayage iluminado',          min:150, price:95, ph:'hair2'},
     {id:'s5', cat:'cabelo',  name:'Ritual de hidratação profunda',min:45, price:30, ph:'hair1'},
-    {id:'s6', cat:'unhas',   name:'Manicure clássica',           min:40,  price:15, ph:'nails1'},
+    {id:'s6', cat:'unhas',   name:'Manicure clássica',           min:40,  price:15, ph:'svc1'},
     {id:'s7', cat:'unhas',   name:'Manicure gel',                min:60,  price:25, ph:'nails2'},
     {id:'s8', cat:'unhas',   name:'Pedicure spa',                min:60,  price:30, ph:'nails2'},
     {id:'s9', cat:'unhas',   name:'Nail art personalizada',      min:30,  price:12, ph:'nails1'},
-    {id:'s10',cat:'estetica',name:'Limpeza de pele profunda',    min:75,  price:55, ph:'face1'},
+    {id:'s10',cat:'estetica',name:'Limpeza de pele profunda',    min:75,  price:55, ph:'svc3'},
     {id:'s11',cat:'estetica',name:'Glow Facial BellaVita',       min:60,  price:65, ph:'face2'},
     {id:'s12',cat:'estetica',name:'Design de sobrancelhas',      min:20,  price:12, ph:'face1'},
     {id:'s13',cat:'estetica',name:'Lifting de pestanas',         min:60,  price:40, ph:'face2'},
@@ -47,9 +47,9 @@ window.BV = {
     {day:'Amanhã', time:'15:30', svc:'s1',  staff:'carla'}
   ],
   highlights: [
-    {title:'Ritual Lótus', sub:'90 minutos de pura serenidade', tag:'Assinatura', ph:'spa1', svc:'s15'},
-    {title:'Glow Facial', sub:'Pele luminosa em 60 minutos', tag:'Novo', ph:'face2', svc:'s11'},
-    {title:'Balayage iluminado', sub:'Cor natural, efeito sol', tag:'Tendência', ph:'hair2', svc:'s4'}
+    {title:'Hair Beauty Experience', sub:'Um cuidado especial para o teu cabelo.', tag:'Assinatura', ph:'hair2', svc:'s5'},
+    {title:'Glow Facial', sub:'Um momento de cuidado e renovação.', tag:'Novo', ph:'face2', svc:'s11'},
+    {title:'Nail Experience', sub:'Detalhes que fazem a diferença.', tag:'Tendência', ph:'nails2', svc:'s7'}
   ],
   products: [
     {name:'Sérum Glow Iluminador', brand:'BellaVita Skin', price:38, ph:'prod3', tag:'Recomendado para ti'},

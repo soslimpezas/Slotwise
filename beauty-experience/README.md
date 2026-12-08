@@ -31,9 +31,9 @@ Ligações diretas: `app.html#marcacoes`, `painel.html#agenda`, etc.
 Não há backend, base de dados, autenticação, pagamentos, APIs nem leitura NFC real.
 
 ## Fotografias
-As imagens usam fotografias de beleza da Unsplash (Unsplash License), carregadas da internet quando há ligação. **Sem internet**, cada imagem é substituída automaticamente por uma ilustração da marca BellaVita (`assets/art/`), por isso a demo funciona offline. Antes da reunião, confirme online que as fotografias aparecem.
+Todas as imagens estão em `assets/photos/` e funcionam sem internet. Foram recortadas das imagens de referência BellaVita (pulseira original em rosa claro e rosé, etiqueta, pulso, chip NFC e fotografias do salão). A mancha de texto do logótipo foi retirada do fundo da fotografia das duas pulseiras.
 
-Para usar fotografias próprias, coloque-as em `assets/` e altere os endereços em `PHOTOS`, no ficheiro `assets/js/brand.js`.
+Para trocar uma fotografia, substitua o ficheiro com o mesmo nome em `assets/photos/`, ou altere o mapa `PHOTOS` em `assets/js/brand.js`. Se um ficheiro faltar, aparece automaticamente uma ilustração da marca (`assets/art/`).
 
 ## Créditos
 Tipografia: Cormorant Garamond e Jost (SIL Open Font License), incluídas em `assets/fonts`. Ícones: Lucide (ISC).

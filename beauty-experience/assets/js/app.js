@@ -18,7 +18,7 @@
 
   $('#side').innerHTML =
     '<span class="demo-pill">Demonstração interativa</span>' +
-    '<div class="bracelets-mini" style="margin-top:26px">' + bracelet('light') + bracelet('dark') + '</div>' +
+    '<div class="bracelets-mini" style="margin:24px 0 26px">' + bandImg('bands') + '</div>' +
     '<span class="eyebrow">BellaVita · Beauty Experience</span>' +
     '<h1>A tua beleza.<br><em>O teu momento.</em></h1>' +
     '<p>O appsite que a cliente abre ao aproximar o telemóvel da pulseira NFC: marcações, benefícios, carteira e histórico — com a imagem do salão.</p>' +
@@ -52,48 +52,52 @@
   /* ================= INÍCIO ================= */
   function renderInicio(){
     var h = '';
-    h += '<div class="hero ph scrim scrim-top" data-ph="hero">' +
-      '<div class="hero-top">' + logoHTML(true) + '<div class="acts"><button class="icon-btn" data-act="notif" aria-label="Notificações">' + icon('bell','sm') + '<i class="dot"></i></button><button class="avatar-btn" data-act="perfil" aria-label="Perfil"><span>M</span></button></div></div>' +
-      '<div class="hero-copy"><span class="eyebrow">Olá, ' + C.first + ' · Membro Gold</span>' +
+    h += '<header class="home-top"><div class="row1">' + logoHTML(false) + '<div class="acts"><button class="icon-btn" data-act="notif" aria-label="Notificações">' + icon('bell','sm') + '<i class="dot"></i></button><button class="icon-btn user" data-act="perfil" aria-label="Perfil">' + icon('user','sm') + '</button></div></div>' +
+      '<div class="row2"><span class="hello">Olá, ' + C.first + ' <span aria-hidden="true">👋</span></span><button class="where" data-act="toast" data-msg="BellaVita Beauty Salon · Rua das Camélias, 27 · Lisboa" data-ic="map-pin">' + icon('map-pin','xs') + 'O teu salão</button></div></header>';
+
+    h += '<div class="hcard"><div class="ph" data-ph="hero"></div><div class="copy"><span class="kick">BellaVita · Beauty Experience</span>' +
       '<h1>A tua beleza.<br><em>O teu momento.</em></h1>' +
-      '<p>Reserva o teu próximo ritual em segundos e desfruta de benefícios exclusivos.</p>' +
-      '<div class="btns"><button class="btn btn-rg" data-act="book">' + icon('calendar','sm') + 'Reservar agora</button>' +
-      '<button class="btn btn-glass" data-act="scroll" data-to="catalogo">Explorar serviços</button></div></div></div>';
+      '<p>Descobre experiências exclusivas de beleza, cuidado e bem-estar.</p>' +
+      '<div class="btns"><button class="btn-dr" data-act="book">Reservar agora' + icon('arrow-right','xs') + '</button>' +
+      '<button class="btn-link" data-act="scroll" data-to="catalogo">Explorar serviços</button></div></div></div>';
 
     // Hoje na BellaVita
     h += '<div class="sec">' + secH('Segunda, 7 de dezembro', 'Hoje na <em>BellaVita</em>', '<span class="live">Aberto agora</span>') +
       '<div class="hscroll today">' +
-      '<div class="card today-card"><span class="ib">' + icon('clock','sm') + '</span><div><b>Aberto até às 20h</b><span>Rua das Camélias, 27 · Lisboa</span></div></div>' +
       '<div class="card today-card feat"><span class="ib">' + icon('badge-percent','sm') + '</span><div><b>Happy Hour Spa</b><span>14h–16h · −15% em massagens para membros</span></div></div>' +
+      '<div class="card today-card"><span class="ib">' + icon('clock','sm') + '</span><div><b>Aberto até às 20h</b><span>Rua das Camélias, 27 · Lisboa</span></div></div>' +
       '<div class="card today-card"><span class="ib">' + icon('coffee','sm') + '</span><div><b>Chá de jasmim</b><span>Oferta de boas-vindas em todas as visitas</span></div></div>' +
       '<div class="card today-card"><span class="ib">' + icon('palette','sm') + '</span><div><b>Coleção Inverno</b><span>Novos tons de verniz bordô e nude</span></div></div>' +
       '</div></div>';
 
+    // Explora o salão
+    h += '<div class="sec">' + secH('', 'Explora o <em>salão</em>', '<button data-act="scroll" data-to="catalogo">VER TUDO' + icon('arrow-right','xs') + '</button>') + '<div class="explore">';
+    BV.categories.forEach(function(c){ h += '<button class="xcard" data-act="bookcat" data-cat="' + c.id + '"><span class="ph" data-ph="' + c.ph + '"></span><b>' + c.name + '</b><small>' + c.desc + '</small></button>'; });
+    h += '</div></div>';
+
     // Próximas vagas
-    h += '<div class="sec">' + secH('Reserva rápida', 'Próximas <em>vagas</em>', '<button data-act="book">Ver agenda' + icon('chevron-right','xs') + '</button>') + '<div class="hscroll">';
+    h += '<div class="sec">' + secH('Reserva rápida', 'Próximas <em>vagas</em>', '<button data-act="book">AGENDA' + icon('arrow-right','xs') + '</button>') + '<div class="hscroll">';
     BV.slots.forEach(function(s, i){
       var sv = BV.svc(s.svc), p = BV.person(s.staff);
       h += '<button class="card slot" data-act="slot" data-i="' + i + '"><div class="day">' + s.day + '</div><div class="tm">' + s.time + '</div><div class="svc">' + sv.name + '</div><div class="who">' + mono(p,22) + p.name.split(' ')[0] + ' · ' + sv.price + ' €</div></button>';
     });
     h += '</div></div>';
 
-    // Categorias
-    h += '<div class="sec">' + secH('Descobre', 'Categorias') + '<div class="cats">';
-    BV.categories.forEach(function(c){ h += '<button class="cat" data-act="bookcat" data-cat="' + c.id + '"><span class="ph" data-ph="' + c.ph + '"></span>' + c.name + '</button>'; });
-    h += '</div></div>';
-
     // Experiências em destaque
-    h += '<div class="sec">' + secH('Assinatura BellaVita', 'Experiências em <em>destaque</em>') + '<div class="hscroll">';
+    h += '<div class="sec">' + secH('', 'Experiências em <em>destaque</em>') + '<div class="hscroll">';
     BV.highlights.forEach(function(x){
       var sv = BV.svc(x.svc);
-      h += '<div class="exp ph scrim" data-ph="' + x.ph + '"><span class="badge">' + x.tag + '</span><h3>' + x.title + '</h3><p>' + x.sub + '</p><div class="row"><span class="price">desde <b>' + sv.price + ' €</b></span><button class="go" data-act="booksvc" data-svc="' + sv.id + '" aria-label="Reservar">' + icon('arrow-up-right','sm') + '</button></div></div>';
+      h += '<div class="card xp"><div class="ph" data-ph="' + x.ph + '"><span class="badge">' + x.tag + '</span></div><div class="b"><h3>' + x.title + '</h3><p>' + x.sub + '</p><span class="meta">' + fmtMin(sv.min) + ' · desde ' + sv.price + ' €</span><button class="btn-dr block" data-act="booksvc" data-svc="' + sv.id + '">RESERVAR</button></div></div>';
     });
     h += '</div></div>';
 
-    // Catálogo
-    h += '<div class="sec" id="catalogo">' + secH('Menu de serviços', 'Catálogo de <em>tratamentos</em>') + '<div class="chips" id="cat-chips">';
+    // Os nossos serviços (catálogo)
+    h += '<div class="sec" id="catalogo">' + secH('', 'Os nossos <em>serviços</em>', '<button data-act="book">CATÁLOGO' + icon('arrow-right','xs') + '</button>') + '<div class="chips" id="cat-chips">';
     BV.categories.forEach(function(c){ h += '<button class="chip' + (c.id===S.catalog?' on':'') + '" data-act="catalog" data-cat="' + c.id + '">' + icon(c.ic,'xs') + c.name + '</button>'; });
     h += '</div><div class="svc-list" id="cat-list">' + catalogList() + '</div></div>';
+
+    // BellaVita Club
+    h += '<div class="sec"><div class="club"><img class="band-img" src="' + photoURL('club') + '" alt="Pulseiras BellaVita Members Club" loading="lazy"><div class="b"><span class="pill">BELLAVITA CLUB</span><h3>Cada visita traz<br><em>novas vantagens.</em></h3><p>A tua pulseira exclusiva dá acesso ao clube de benefícios, pontos e experiências BellaVita.</p><button class="btn-dr block" data-act="go" data-to="beneficios">DESCOBRIR BENEFÍCIOS</button></div></div></div>';
 
     // Produtos
     h += '<div class="sec">' + secH('Leva o ritual para casa', 'Produtos <em>recomendados</em>') + '<div class="hscroll">';
@@ -102,21 +106,18 @@
     });
     h += '</div></div>';
 
-    // Campanhas
-    h += '<div class="sec">' + secH('Novidades', 'Campanhas & <em>novidades</em>') +
+    // Novidades
+    h += '<div class="sec">' + secH('', 'Novidades <em>BellaVita</em>') +
+      '<div class="card news"><div class="ph" data-ph="news"></div><div class="b"><b>Cuidados especiais para ti.</b><p>Descobre novidades, campanhas e ofertas exclusivas para clientes do clube.</p></div></div>' +
       '<div class="promo bordo"><span class="eyebrow">Natal BellaVita</span><h3>Oferece um <em>momento</em>.</h3><p>Cartões de oferta com 10% de saldo extra até 24 de dezembro.</p><button class="btn btn-light btn-sm" data-act="go" data-to="carteira">' + icon('gift','sm') + 'Cartões de oferta</button>' + lotus({mono:true, cls:'deco'}) + '</div>' +
-      '<div class="promo photo ph scrim" data-ph="salon"><span class="eyebrow">Noivas 2027</span><h3>O teu dia, <em>perfeito</em>.</h3><p>Consultoria de beleza gratuita para noivas e madrinhas.</p></div>' +
       '</div>';
-
-    // Members Club
-    h += '<div class="sec"><div class="club"><div class="bands">' + bracelet('light') + bracelet('dark') + '</div><span class="eyebrow">BellaVita Members Club</span><h3>A tua pulseira,<br><em>a tua chave.</em></h3><p>Aproxima o telemóvel da pulseira para aceder a benefícios, pontos e ofertas exclusivas.</p><button class="btn btn-primary btn-sm" data-act="go" data-to="beneficios">Ver benefícios' + icon('arrow-right','sm') + '</button></div></div>';
 
     h += '<div class="foot">' + lotus() + '<b>BellaVita Beauty Salon</b>Rua das Camélias, 27 · Lisboa · 210 000 000<br>Powered by Beauty Experience · Evoluindo Empresas</div>';
     $('#v-inicio').innerHTML = h; hydratePhotos($('#v-inicio'));
   }
   function catalogList(){
     return BV.services.filter(function(s){ return s.cat === S.catalog; }).map(function(s){
-      return '<button class="card svc-row" data-act="booksvc" data-svc="' + s.id + '"><span class="ph" style="' + ph(s.ph) + '"></span><span class="i"><b>' + s.name + '</b><span>' + icon('clock','xs') + fmtMin(s.min) + '</span></span><span class="p">' + s.price + ' €</span><span class="add">' + icon('plus','sm') + '</span></button>';
+      return '<button class="card svc-row" data-act="booksvc" data-svc="' + s.id + '"><span class="ph" style="' + ph(s.ph) + '"></span><span class="i"><b>' + s.name + '</b><span>' + fmtMin(s.min) + ' · ' + s.price + ' €</span></span><span class="mk">MARCAR</span></button>';
     }).join('');
   }
 
@@ -159,7 +160,7 @@
       '<div class="camp ph scrim" data-ph="face1"><span>Traz uma amiga</span><b>+300 pontos para ambas</b></div></div></div>';
 
     // Pulseira
-    h += '<div class="sec">' + secH('A tua chave', 'Pulseira <em>NFC</em>') + '<div class="card band-card">' + bracelet('light') + '<div><span class="badge ok">' + icon('circle-check','xs') + 'Ativa</span><h3>BellaVita Members</h3><p>Aproxima o telemóvel da etiqueta para abrir a tua área exclusiva.</p><button class="btn btn-ghost btn-xs" data-act="perfil">Ver estado</button></div></div></div>';
+    h += '<div class="sec">' + secH('A tua chave', 'Pulseira <em>NFC</em>') + '<div class="card band-card">' + bandImg('bandwrist') + '<div><span class="badge ok">' + icon('circle-check','xs') + 'Ativa</span><h3>BellaVita Members</h3><p>Aproxima o telemóvel da etiqueta para abrir a tua área exclusiva.</p><button class="btn btn-ghost btn-xs" data-act="perfil">Ver estado</button></div></div></div>';
 
     h += '<div class="sec pad"><button class="btn btn-primary btn-block" data-act="rewards">' + icon('gift','sm') + 'Consultar recompensas</button></div>';
     $('#v-beneficios').innerHTML = h; hydratePhotos($('#v-beneficios'));
@@ -318,7 +319,7 @@
     h += '<div class="sec">' + secH('Para te conhecermos melhor', 'Preferências') + '<div class="card group">' +
       grow('user','Profissional favorita','Inês Carvalho') + grow('coffee','Bebida de boas-vindas','Chá de jasmim') + grow('droplet','Notas de pele','Sensível · sem perfume') +
       '<div style="padding-top:12px;font-size:12px;color:var(--muted)">Tratamentos favoritos</div><div class="pref-chips"><span class="chip sm">Glow Facial</span><span class="chip sm">Manicure gel</span><span class="chip sm">Ritual Lótus</span></div></div></div>';
-    h += '<div class="sec">' + secH('Members Club', 'Estado da <em>pulseira</em>') + '<div class="card band-status">' + bracelet('light') + '<div class="st"><span class="badge ok">' + icon('circle-check','xs') + 'Ativa</span><span class="badge">' + C.braceletId + '</span></div><div style="font-size:12.5px;color:var(--muted);margin-bottom:12px">Última leitura: hoje, 09:42 · Receção</div><button class="btn btn-ghost btn-xs" data-act="toast" data-msg="Pedido registado: a pulseira seria bloqueada (demonstração)" data-ic="lock">' + icon('lock','xs') + 'Reportar perda</button></div></div>';
+    h += '<div class="sec">' + secH('Members Club', 'Estado da <em>pulseira</em>') + '<div class="card band-status">' + bandImg('bandnfc') + '<div class="st"><span class="badge ok">' + icon('circle-check','xs') + 'Ativa</span><span class="badge">' + C.braceletId + '</span></div><div style="font-size:12.5px;color:var(--muted);margin-bottom:12px">Última leitura: hoje, 09:42 · Receção</div><button class="btn btn-ghost btn-xs" data-act="toast" data-msg="Pedido registado: a pulseira seria bloqueada (demonstração)" data-ic="lock">' + icon('lock','xs') + 'Reportar perda</button></div></div>';
     h += '<div class="sec">' + secH('Programa de fidelização', 'Nível <em>Gold</em>') + '<div class="card group" style="padding:16px"><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted)"><span>Gold · ' + C.points.toLocaleString('pt-PT') + ' pts</span><span>Privé · 2 000 pts</span></div><div class="bar" style="height:8px"><i style="width:62%"></i></div><div style="display:flex;gap:6px;margin-top:14px;flex-wrap:wrap"><span class="badge">Rose</span><span class="badge">Silver</span><span class="badge gold">Gold</span><span class="badge bordo">Privé</span></div></div></div>';
     h += '<div class="sec">' + secH('Comunicação', 'Configurações') + '<div class="card group">' +
       gtoggle('bell','Lembretes de marcações','lembretes', P.lembretes) + gtoggle('megaphone','Campanhas e novidades','campanhas', P.campanhas) + gtoggle('cake','Ofertas de aniversário','aniversario', P.aniversario) +
@@ -330,7 +331,7 @@
   function gtoggle(ic, l, k, on){ return '<div class="g-row">' + icon(ic,'sm') + '<span>' + l + '</span><button class="switch' + (on?' on':'') + '" data-act="pref" data-k="' + k + '" role="switch" aria-checked="' + on + '" aria-label="' + l + '"></button></div>'; }
 
   /* ================= Tab bar & navegação ================= */
-  var TABS = [['inicio','house','Início'],['beneficios','gem','Benefícios'],['marcacoes','calendar','Marcações'],['carteira','wallet','Carteira'],['historico','history','Histórico']];
+  var TABS = [['inicio','house','Início'],['beneficios','gift','Benefícios'],['marcacoes','calendar','Marcações'],['carteira','wallet','Carteira'],['historico','history','Histórico']];
   $('#tabbar').innerHTML = TABS.map(function(t){ return '<button class="tab' + (t[0]==='inicio'?' active':'') + '" data-act="go" data-to="' + t[0] + '">' + icon(t[1]) + '<span>' + t[2] + '</span></button>'; }).join('');
 
   var renders = {inicio:renderInicio, beneficios:renderBeneficios, marcacoes:renderMarcacoes, carteira:renderCarteira, historico:renderHistorico, perfil:renderPerfil};
@@ -348,7 +349,7 @@
   function openPerfil(){ renderPerfil(); $('#v-perfil').classList.add('active'); $('#v-perfil').scrollTop = 0; app.classList.add('dark-status'); }
   function closePerfil(){ $('#v-perfil').classList.remove('active'); statusTone(); }
   function statusTone(){
-    var dark = S.tab !== 'inicio' || $('#v-inicio').scrollTop > 420 || $('#v-perfil').classList.contains('active');
+    var dark = true;
     app.classList.toggle('dark-status', dark);
   }
   $('#v-inicio').addEventListener('scroll', statusTone, {passive:true});

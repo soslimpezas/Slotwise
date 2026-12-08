@@ -6,7 +6,7 @@
   /* ---------- Decoração ---------- */
   $$('[data-i]').forEach(function(el){ el.insertAdjacentHTML('afterbegin', icon(el.dataset.i, el.classList.contains('ib') ? '' : 'sm')); });
   $$('[data-logo]').forEach(function(el){ el.innerHTML = logoHTML(false); });
-  $$('[data-bracelet]').forEach(function(el){ el.innerHTML = bracelet(el.dataset.bracelet); });
+  $$('[data-band]').forEach(function(el){ el.innerHTML = bandImg(el.dataset.band); });
   $$('svg[data-lotus]').forEach(function(el){ el.outerHTML = lotus({mono:true, cls:'wm'}); });
   hydratePhotos();
 
@@ -81,36 +81,17 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ setView(view); });
 
   /* ---------- Pulseiras ---------- */
-  $('#bigband').innerHTML = bracelet('light').replace('class="bracelet ', 'class="bracelet b-light ') + bracelet('dark').replace('class="bracelet ', 'class="bracelet b-dark off ');
-  $('#tagd').innerHTML = tagDetail();
-  $$('[data-color]').forEach(function(b){ b.addEventListener('click', function(){
-    $$('[data-color]').forEach(function(x){ x.classList.toggle('on', x === b); });
-    $('#bigband .b-light').classList.toggle('off', b.dataset.color !== 'light');
-    $('#bigband .b-dark').classList.toggle('off', b.dataset.color !== 'dark');
+  var GAL = [['bands','Duas cores','Rosa claro e rosé'],['bandtag','Design elegante','Etiqueta com o logótipo'],['bandwrist','Confortável','Leve no dia a dia'],['bandnfc','Tecnologia NFC','Chip integrado']];
+  $('#bigband').innerHTML = GAL.map(function(g, i){ return bandImg(g[0], i ? 'off' : ''); }).join('');
+  $('#gal').innerHTML = GAL.map(function(g, i){ return '<button class="' + (i ? '' : 'on') + '" data-g="' + i + '"><img src="' + photoURL(g[0]) + '" alt="" loading="lazy"><b>' + g[1] + '</b><span>' + g[2] + '</span></button>'; }).join('');
+  $$('#gal button').forEach(function(b){ b.addEventListener('click', function(){
+    var i = +b.dataset.g;
+    $$('#gal button').forEach(function(x){ x.classList.toggle('on', x === b); });
+    $$('#bigband .band-img').forEach(function(im, j){ im.classList.toggle('off', j !== i); });
   }); });
 
   /* ---------- Pulso + simulação NFC ---------- */
-  var arm = '<div class="armbox" style="position:absolute;left:0;top:96px;width:100%;aspect-ratio:520/330">' +
-    '<svg class="arm" viewBox="0 0 520 330" style="position:absolute;inset:0;width:100%;height:100%" aria-label="Pulseira BellaVita no pulso de uma cliente"><defs>' +
-    '<linearGradient id="skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6DCCF"/><stop offset=".55" stop-color="#EBC3B1"/><stop offset="1" stop-color="#D9A894"/></linearGradient>' +
-    '<linearGradient id="skinS" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#D9A894" stop-opacity=".0"/><stop offset="1" stop-color="#C99582" stop-opacity=".35"/></linearGradient>' +
-    '<pattern id="aw" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(55)"><line x1="0" y1="0" x2="0" y2="6" stroke="rgba(255,255,255,.4)" stroke-width="1.4"/></pattern>' +
-    '<linearGradient id="bandF" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E9AEB8"/><stop offset=".6" stop-color="#F4C9CF"/><stop offset="1" stop-color="#DDA0AB"/></linearGradient>' +
-    '<filter id="ash" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#1a0509" flood-opacity=".45"/></filter></defs>' +
-    '<path d="M330 150A20 50 0 0 0 330 250" stroke="#C98894" stroke-width="22" fill="none"/>' +
-    '<g filter="url(#ash)"><path d="M-10 140C110 136 240 150 330 163C360 166 385 150 420 142C455 134 492 138 508 158C520 172 512 192 494 196C470 200 448 204 430 214C410 226 396 236 372 240C358 242 344 240 330 238C240 248 110 262 -10 280Z" fill="url(#skin)"/></g>' +
-    '<path d="M-10 280C110 262 240 248 330 238C344 240 358 242 372 240C396 236 410 226 430 214L430 230C400 246 360 252 330 250C240 258 110 272 -10 290Z" fill="url(#skinS)" opacity=".6"/>' +
-    '<path d="M-10 146C110 142 240 156 330 168" stroke="#fff" stroke-opacity=".45" stroke-width="3" fill="none" stroke-linecap="round"/>' +
-    '<path d="M420 214C440 222 454 236 448 247C442 256 420 248 402 236Z" fill="#E3B4A1"/>' +
-    '<path d="M462 146C484 152 498 166 503 178M448 150C470 160 486 176 490 188" stroke="#C99582" stroke-opacity=".35" stroke-width="1.5" fill="none" stroke-linecap="round"/>' +
-    '<ellipse cx="503" cy="180" rx="8" ry="5.5" transform="rotate(62 503 180)" fill="#C4587B"/><ellipse cx="501.5" cy="177.5" rx="2.5" ry="1.4" transform="rotate(62 501 177)" fill="#fff" opacity=".6"/>' +
-    '<path d="M330 150A20 50 0 0 1 330 250" stroke="url(#bandF)" stroke-width="24" fill="none" stroke-linecap="round"/>' +
-    '<path d="M330 150A20 50 0 0 1 330 250" stroke="url(#aw)" stroke-width="24" fill="none" opacity=".8"/>' +
-    '<path d="M322 156A14 44 0 0 1 322 244" stroke="rgba(255,255,255,.7)" stroke-width="1" stroke-dasharray="3 4" fill="none"/>' +
-    '<path d="M339 152A24 48 0 0 1 339 248" stroke="rgba(255,255,255,.7)" stroke-width="1" stroke-dasharray="3 4" fill="none"/>' +
-    '<g transform="translate(351 200)"><rect x="-12" y="-26" width="24" height="52" rx="4" fill="#FFFBF8" stroke="#C98476" stroke-width="1.6"/>' +
-    '<text transform="rotate(-90)" x="0" y="3.5" text-anchor="middle" font-family="Cormorant, Georgia, serif" font-size="10" font-weight="500" fill="#6B1C33">Bella<tspan font-style="italic">Vita</tspan></text></g>' +
-    '</svg><div class="waves" style="left:67.5%;top:60.6%"><i></i><i></i><i></i></div></div>';
+  var arm = '<div class="armbox">' + bandImg('bandwrist', 'wristph') + '<div class="waves"><i></i><i></i><i></i></div></div>';
   var wrist = $('#wrist');
   $('.waves', wrist).remove();
   wrist.insertAdjacentHTML('afterbegin', arm);

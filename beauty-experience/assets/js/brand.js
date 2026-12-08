@@ -79,33 +79,47 @@
   };
 
   /* ---------- Fotografias ----------
-     Fotografias de beleza (Unsplash License). Quando não há ligação à internet,
-     cada imagem é substituída automaticamente por uma ilustração da marca.
-     Para usar fotografias próprias, substitua os URL por ficheiros locais. */
-  var U = function(id, w){ return 'https://images.unsplash.com/photo-' + id + '?auto=format&fit=crop&w=' + (w||1200) + '&q=75'; };
-  window.PHOTOS = {
-    hero:   {src:U('1570172619644-dfd03ed5d881',1400), art:'face'},
-    salon:  {src:U('1560066984-138dadb4c035',1400), art:'salon'},
-    hair1:  {src:U('1522337360788-8b13dee7a37e'), art:'hair'},
-    hair2:  {src:U('1562322140-8baeececf3df'), art:'hair'},
-    nails1: {src:U('1604654894610-df63bc536371'), art:'nails'},
-    nails2: {src:U('1610992015732-2449b76344bc'), art:'nails'},
-    face1:  {src:U('1616394584738-fc6e612e71b9'), art:'face'},
-    face2:  {src:U('1570554886111-e80fcca6a029'), art:'face'},
-    spa1:   {src:U('1544161515-4ab6ce6db874',1400), art:'spa'},
-    spa2:   {src:U('1540555700478-4be289fbecef'), art:'spa'},
-    spa3:   {src:U('1600334089648-b0d9d3028eb2'), art:'stones'},
-    prod1:  {src:U('1556228578-8c89e6adf883',800), art:'products'},
-    prod2:  {src:U('1571781926291-c477ebfd024b',800), art:'products'},
-    prod3:  {src:U('1612817288484-6f916006741a',800), art:'serum'},
-    prod4:  {src:U('1598440947619-2c35fc9aa908',800), art:'serum'}
-  };
+     Fotografias locais em assets/photos (imagens de referência BellaVita).
+     Se alguma faltar, aparece automaticamente a ilustração da marca (assets/art). */
   var base = (document.currentScript && document.currentScript.src) ? document.currentScript.src.replace(/js\/brand\.js.*$/,'') : 'assets/';
+  window.PHOTOS = {
+    hero:   {src:'hero-facial', art:'face'},
+    salon:  {src:'cat-spa', art:'salon'},
+    hair1:  {src:'cat-hair', art:'hair'},
+    hair2:  {src:'hl-hair', art:'hair'},
+    nails1: {src:'cat-nails', art:'nails'},
+    nails2: {src:'hl-nails', art:'nails'},
+    face1:  {src:'cat-face', art:'face'},
+    face2:  {src:'hl-glow', art:'face'},
+    spa1:   {src:'cat-spa', art:'spa'},
+    spa2:   {src:'hero-facial', art:'spa', pos:'72% 40%'},
+    spa3:   {src:'svc-1', art:'stones'},
+    svc1:   {src:'svc-1', art:'nails'},
+    svc2:   {src:'svc-2', art:'hair'},
+    svc3:   {src:'svc-3', art:'face'},
+    prod1:  {src:'cat-spa', art:'products', pos:'78% 50%'},
+    prod2:  {src:'news', art:'products', pos:'30% 50%'},
+    prod3:  {src:'news', art:'serum', pos:'58% 50%'},
+    prod4:  {src:'news', art:'serum', pos:'96% 50%'},
+    news:   {src:'news', art:'products'},
+    bands:  {src:'bands-pair', art:'products'},
+    club:   {src:'club-bands', art:'products'},
+    bandtag:{src:'band-tag', art:'products'},
+    bandwrist:{src:'band-wrist', art:'products'},
+    bandnfc:{src:'band-nfc', art:'products'}
+  };
+  window.photoURL = function(key){ var p = PHOTOS[key]; return p ? base + 'photos/' + p.src + '.jpg' : ''; };
   window.ph = function(key){
     var p = PHOTOS[key] || {art:'face'};
     var s = '--art:url(\'' + base + 'art/' + p.art + '.svg\');';
-    if (p.src && !window.NO_REMOTE_PHOTOS) s += '--ph:url(\'' + p.src + '\');';
+    if (p.src) s += '--ph:url(\'' + base + 'photos/' + p.src + '.jpg\');';
+    if (p.pos) s += 'background-position:' + p.pos + ';';
     return s;
+  };
+  /* Pulseira original BellaVita (fotografia) */
+  var BAND_ALT = {bands:'Pulseiras BellaVita em rosa claro e rosé', club:'Pulseiras BellaVita Members Club', bandtag:'Etiqueta BellaVita Beauty Salon na pulseira', bandwrist:'Pulseira BellaVita no pulso', bandnfc:'Chip NFC integrado na pulseira BellaVita'};
+  window.bandImg = function(key, cls){
+    return '<img class="band-img' + (cls ? ' ' + cls : '') + '" src="' + photoURL(key || 'bands') + '" alt="' + (BAND_ALT[key || 'bands'] || 'Pulseira BellaVita') + '" loading="lazy" decoding="async">';
   };
   window.hydratePhotos = function(root){
     (root || document).querySelectorAll('[data-ph]').forEach(function(el){
